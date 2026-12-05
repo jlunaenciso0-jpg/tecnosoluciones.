@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TECNO SOLUCIONES | Tu tecnología en buenas manos</title>
+<meta name="description" content="Mantenimiento, reparación de computadoras, redes, diseño gráfico y productos tecnológicos en Huaytará, Huancavelica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a3a;--bg2:#1d1259;--card:#ffffff;--ink:#1a1440;--mut:#5b5680;--cy:#00d4ff;--mg:#ff3d81;--ye:#ffc933;--li:#7CFF6B;--vi:#7b4dff;--soft:#f3f0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Nunito,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15}
+a{color:inherit}
+.w{width:min(1120px,92%);margin:auto}
+section{padding:76px 0}
+.alt{background:var(--soft)}
+.dark{background:linear-gradient(135deg,var(--bg),var(--bg2));color:#fff}
+.dark .sub{color:#cfc8ff}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:10px}
+.sub{color:var(--mut);max-width:62ch;margin-bottom:34px}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 1rem Nunito,sans-serif;padding:13px 26px;border-radius:50px;text-decoration:none;background:linear-gradient(90deg,var(--mg),#ff7a45);color:#fff;box-shadow:0 8px 22px rgba(255,61,129,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.cy{background:linear-gradient(90deg,var(--cy),var(--vi));box-shadow:0 8px 22px rgba(0,212,255,.35)}
+.btn.out{background:transparent;border:2px solid #fff;box-shadow:none}
+.btn.ye{background:var(--ye);color:var(--ink);box-shadow:none}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(18,10,58,.94);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font:800 1.25rem Sora;color:#fff;text-decoration:none}
+.logo span{color:var(--cy)}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--ye)}
+#mb{display:none;background:none;border:0;color:#fff;font-size:1.8rem}
+/* hero */
+.hero{background:radial-gradient(circle at 80% 20%,#5b2bff 0,transparent 45%),radial-gradient(circle at 10% 90%,#ff3d81 0,transparent 40%),var(--bg);color:#fff;padding:80px 0 90px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--ye)}
+.hero p{font-size:1.15rem;color:#e4e0ff;margin-bottom:12px;max-width:52ch}
+.slogan{font:700 1.1rem Sora;color:var(--cy);margin-bottom:22px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.hero svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4));animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.hero svg{animation:none}html{scroll-behavior:auto}}
+/* grids / cards */
+.g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:20px;padding:26px;box-shadow:0 10px 30px rgba(40,20,120,.1);border-top:6px solid var(--c,var(--vi))}
+.card .ic{font-size:2.3rem;display:block;margin-bottom:8px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--mut);font-size:.95rem}
+.vals{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.vals span{background:var(--ye);color:var(--ink);padding:6px 16px;border-radius:30px;font-weight:700}
+.mv{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:24px}
+.mv div{background:rgba(255,255,255,.1);border-radius:20px;padding:24px}
+/* products */
+.pimg{height:110px;border-radius:14px;display:grid;place-items:center;font-size:3.4rem;margin-bottom:12px;background:linear-gradient(135deg,var(--a),var(--b))}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:700 1.1rem Sora}
+.pr button{padding:8px 14px;font-size:.85rem}
+#cart{position:fixed;right:18px;bottom:90px;background:var(--ye);color:var(--ink);padding:10px 18px;border-radius:30px;font-weight:800;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:40;text-decoration:none}
+.search{width:100%;max-width:420px;margin-bottom:22px}
+/* offers */
+.of{background:linear-gradient(135deg,var(--mg),#ff9a3d);color:#fff;border:0}
+.of p{color:#fff}
+.of .ic{filter:drop-shadow(0 3px 0 rgba(0,0,0,.2))}
+.note{font-size:.85rem;color:var(--mut);margin-top:16px}
+.dark .note{color:#cfc8ff}
+/* forms */
+form,.box{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 14px 36px rgba(40,20,120,.15)}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid #ddd6ff;border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+input:focus,select:focus,textarea:focus{border-color:var(--vi);outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+form .btn{margin-top:18px}
+.res{margin-top:16px;padding:16px;border-radius:14px;background:var(--soft);font-weight:700}
+.big{font:800 2.2rem Sora;color:var(--mg)}
+/* tracking */
+.steps{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.steps div{flex:1;min-width:110px;text-align:center;padding:12px 6px;border-radius:12px;background:#ece8ff;color:var(--mut);font-weight:700;font-size:.85rem}
+.steps div.on{background:linear-gradient(90deg,var(--cy),var(--vi));color:#fff}
+/* diag */
+.q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}
+.q input{width:22px;height:22px}
+/* gallery */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.gal div{aspect-ratio:4/3;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:3rem;color:#fff;text-align:center;background:linear-gradient(135deg,var(--a),var(--b));font-weight:700}
+.gal small{font:700 .9rem Nunito;margin-top:6px;padding:0 10px}
+.hid{display:none}
+/* stars */
+.stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.stars input{display:none}
+.stars label{font-size:2rem;color:#ccc;cursor:pointer;margin:0}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--ye)}
+/* faq */
+details{background:#fff;border-radius:16px;padding:16px 22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(40,20,120,.08)}
+summary{cursor:pointer;font-weight:800}
+details p{margin-top:8px;color:var(--mut)}
+/* contact/footer */
+.cg{display:grid;gap:30px;grid-template-columns:1fr 1.2fr}
+.cg li{list-style:none;margin-bottom:12px}
+.soc{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.soc a{padding:10px 22px;border-radius:30px;font-weight:700;color:#fff;text-decoration:none}
+footer{background:#0b0626;color:#cfc8ff;padding:46px 0 24px}
+footer .g{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer h3{color:#fff;margin-bottom:10px;font-size:1rem}
+footer li{list-style:none;margin-bottom:6px}
+footer a{text-decoration:none}footer a:hover{color:var(--ye)}
+.cp{border-top:1px solid #2b2260;margin-top:26px;padding-top:16px;text-align:center;font-size:.9rem}
+#wa{position:fixed;right:18px;bottom:20px;background:#25d366;color:#fff;font-size:1.9rem;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3);z-index:40}
+@media(max-width:820px){
+.hero .w,.cg,.two{grid-template-columns:1fr}
+#mb{display:block}
+nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg);padding:14px 4%}
+nav.open{display:block}
+nav a{display:block;margin:0;padding:10px 0}
+}
+
+.chat{padding:18px}#cm{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--soft)}
+.b.me{align-self:flex-end;background:linear-gradient(90deg,var(--cy),var(--vi));color:#fff}
+.qr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.qr button{border:2px solid var(--vi);background:#fff;color:var(--vi);border-radius:30px;padding:6px 14px;font:700 .85rem Nunito;cursor:pointer}
+.cin{display:flex;gap:8px}.cin .btn{padding:10px 20px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff;color:var(--ink);border-radius:12px;overflow:hidden;margin-bottom:18px;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid #eee;text-align:left}
+#admin li{margin-bottom:6px;list-style:none;background:rgba(255,255,255,.1);padding:8px 12px;border-radius:10px;font-size:.88rem}
+dialog{border:0;border-radius:20px;padding:28px;max-width:560px;width:92%;margin:auto}dialog::backdrop{background:rgba(10,5,40,.7)}
+.badge{font-size:.7rem;background:var(--soft);color:var(--mut);padding:2px 8px;border-radius:10px;font-weight:700}
+.dl .btn{margin-top:12px;padding:9px 18px;font-size:.9rem}
+.bar{height:12px;background:#ece8ff;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg));transition:width .6s}
+.tl{border-left:3px solid #ddd6ff;margin:18px 0 6px 8px;padding-left:20px}
+.ti{position:relative;margin-bottom:14px;color:var(--mut)}
+.ti::before{content:"";position:absolute;left:-30px;top:5px;width:14px;height:14px;border-radius:50%;background:#ddd6ff}
+.ti.on::before{background:var(--cy)}.ti.cur::before{background:var(--mg);box-shadow:0 0 0 5px rgba(255,61,129,.25)}
+.ti.on,.ti.cur{color:var(--ink);font-weight:700}.ti small{display:block;font-weight:400;color:var(--mut)}
+.dt{list-style:none;background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:10px}.dt li{margin-bottom:6px;font-size:.93rem}
+.sb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sb .btn{padding:9px 18px;font-size:.88rem}
+.pnum{font:800 1.5rem Sora;color:var(--mg);margin:4px 0 8px}.qrimg{display:block;width:170px;height:170px;border-radius:12px;background:#fff;margin:10px 0;border:1px solid #ddd6ff}
+</style>
+</head>
+<body>
+
+<header><div class="w nav">
+<a class="logo" href="#inicio">TECNO<span>SOLUCIONES</span></a>
+<button id="mb" aria-label="Abrir menú">☰</button>
+<nav id="nav">
+<a href="#inicio">Inicio</a><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#productos">Productos</a><a href="#ofertas">Ofertas</a><a href="#herramientas">Herramientas</a><a href="#galeria">Galería</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a>
+</nav></div></header>
+
+<!-- 1. INICIO -->
+<section class="hero" id="inicio"><div class="w">
+<div>
+<p class="slogan">Tecnología, innovación y soluciones para todos</p>
+<h1>Tu tecnología en <em>buenas manos</em></h1>
+<p>¡Bienvenido a TECNO SOLUCIONES! Brindamos soluciones tecnológicas para personas, estudiantes, familias y pequeños negocios: mantenimiento, reparación y configuración de equipos, además de productos y soluciones digitales.</p>
+<p>Trabajamos con responsabilidad, compromiso e innovación para que aproveches al máximo la tecnología.</p>
+<div class="bt">
+<a class="btn" href="#servicios">Conoce nuestros servicios</a>
+<a class="btn cy" href="#solicitud">Solicitar atención</a>
+<a class="btn ye" href="#productos">Ver nuestros productos</a>
+<a class="btn out" href="#contacto">Contactar ahora</a>
+</div></div>
+<svg viewBox="0 0 400 320" role="img" aria-label="Laptop con engranajes">
+<defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#7b4dff"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ff3d81"/><stop offset="1" stop-color="#ffc933"/></linearGradient></defs>
+<rect x="70" y="40" width="260" height="170" rx="14" fill="#2a1d7a" stroke="#fff" stroke-width="5"/>
+<rect x="84" y="54" width="232" height="142" rx="8" fill="url(#g1)"/>
+<text x="200" y="118" font-size="42" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="800">&lt;/&gt;</text>
+<rect x="110" y="140" width="110" height="10" rx="5" fill="#fff" opacity=".6"/><rect x="110" y="160" width="160" height="10" rx="5" fill="#fff" opacity=".35"/>
+<path d="M40 222h320l-24 40H64z" fill="#fff"/><rect x="170" y="226" width="60" height="7" rx="3" fill="#cfc8ff"/>
+<circle cx="340" cy="60" r="34" fill="url(#g2)"/><text x="340" y="73" font-size="36" text-anchor="middle">⚙️</text>
+<circle cx="58" cy="150" r="26" fill="#ffc933"/><text x="58" y="161" font-size="28" text-anchor="middle">🔧</text>
+<circle cx="350" cy="190" r="24" fill="#7CFF6B"/><text x="350" y="200" font-size="26" text-anchor="middle">📶</text>
+</svg>
+</div></section>
+
+<!-- 2. NOSOTROS -->
+<section class="dark" id="nosotros"><div class="w">
+<h2>Sobre nosotros</h2>
+<p class="sub">TECNO SOLUCIONES es una empresa orientada al soporte técnico, mantenimiento de computadoras, soluciones informáticas y servicios digitales. Satisfacemos las necesidades tecnológicas de nuestros clientes con una atención responsable, eficiente y confiable.</p>
+<div class="mv">
+<div><h3>🎯 Nuestra misión</h3><p>Brindar servicios tecnológicos de calidad, ofreciendo soluciones prácticas y accesibles que mejoren el funcionamiento de los equipos y faciliten las actividades digitales de nuestros clientes.</p></div>
+<div><h3>🔭 Nuestra visión</h3><p>Ser una empresa reconocida por su responsabilidad, innovación y calidad en servicios tecnológicos, convirtiéndonos en una opción confiable para nuestros clientes.</p></div>
+</div>
+<h3 style="margin-top:28px">Nuestros valores</h3>
+<div class="vals"><span>Responsabilidad</span><span>Compromiso</span><span>Honestidad</span><span>Confianza</span><span>Innovación</span><span>Calidad de servicio</span></div>
+</div></section>
+
+<!-- 3. SERVICIOS -->
+<section id="servicios"><div class="w">
+<h2>Nuestros servicios</h2>
+<p class="sub">Diferentes soluciones para mantener tus equipos tecnológicos en buen estado.</p>
+<div class="g" id="svc"></div>
+</div></section>
+
+<!-- 4. PRODUCTOS -->
+<section class="alt" id="productos"><div class="w">
+<h2>Tienda de productos tecnológicos</h2>
+<p class="sub">Productos y accesorios informáticos para mejorar tu experiencia tecnológica. Consulta características, precios y disponibilidad, agrega al carrito y solicita tu cotización.</p>
+<input class="search" id="bus" type="search" placeholder="🔍 Buscar productos o servicios…" aria-label="Buscar">
+<div class="g" id="prod"></div>
+<p class="note" id="nores" hidden>No encontramos resultados. Prueba con otra palabra.</p>
+</div></section>
+<a id="cart" href="#cotizar">🛒 Carrito: <span id="cn">0</span></a>
+
+<!-- 5. OFERTAS -->
+<section class="dark" id="ofertas"><div class="w">
+<h2>Ofertas y promociones</h2>
+<p class="sub">Aprovecha nuestras promociones especiales en servicios y productos tecnológicos.</p>
+<div class="g">
+<div class="card of"><span class="ic">🧹</span><h3>Descuento en mantenimiento preventivo</h3><p>Deja tu equipo como nuevo.</p></div>
+<div class="card of" style="background:linear-gradient(135deg,#00b4d8,#7b4dff)"><span class="ic">💿</span><h3>Promo en instalación de programas</h3><p>Todo lo que necesitas, listo para usar.</p></div>
+<div class="card of" style="background:linear-gradient(135deg,#12b886,#7CFF6B);color:var(--ink)"><span class="ic">🚀</span><h3>Paquetes de limpieza y optimización</h3><p style="color:var(--ink)">Más velocidad, menos fallas.</p></div>
+<div class="card of" style="background:linear-gradient(135deg,#ffc933,#ff7a45);color:var(--ink)"><span class="ic">🎧</span><h3>Ofertas en accesorios</h3><p style="color:var(--ink)">Teclados, mouse, audífonos y más.</p></div>
+<div class="card of" style="background:linear-gradient(135deg,#7b4dff,#ff3d81)"><span class="ic">🎁</span><h3>Descuento por varios servicios</h3><p>Contrata más y paga menos.</p></div>
+</div>
+<p class="note">Las promociones y precios están sujetos a disponibilidad y condiciones de atención.</p>
+</div></section>
+
+<!-- 6-10 HERRAMIENTAS -->
+<section id="herramientas"><div class="w">
+<h2>Herramientas en línea</h2>
+<p class="sub">Calcula un precio, pide atención, reserva tu cita, pregunta cómo va tu equipo y haz un diagnóstico rápido.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+
+<div class="box" id="calc"><h3>💰 Calculadora de precios</h3>
+<p class="note">Costo aproximado. El precio final depende de la evaluación técnica del equipo.</p>
+<div id="ck"></div>
+<div class="res">Precio estimado: <span class="big" id="tot">S/ 0</span></div><label>Forma de pago<select id="pg2"><option>Yape</option><option>Efectivo</option><option>Banco de la Nación</option></select></label><button class="btn" type="button" id="cq" style="margin-top:14px">Solicitar este servicio por WhatsApp</button></div>
+
+<form name="cita" method="POST" data-netlify="true" id="citas"><h3>📅 Reserva de citas</h3>
+<input type="hidden" name="form-name" value="cita">
+<label>Servicio<select name="servicio" class="sv" required></select></label>
+<div class="two"><label>Fecha<input type="date" name="fecha" required></label><label>Hora<select name="hora"><option>9:00 a. m.</option><option>10:00 a. m.</option><option>11:00 a. m.</option><option>12:00 m.</option><option>2:00 p. m.</option><option>3:00 p. m.</option><option>4:00 p. m.</option><option>5:00 p. m.</option><option>6:00 p. m.</option></select></label></div>
+<label>Nombres y apellidos<input name="nombre" required></label>
+<label>Celular<input name="celular" type="tel" required pattern="[0-9+ ]{9,15}"></label>
+<button class="btn cy" type="submit">Reservar una cita</button></form>
+
+<div class="box" id="seg" style="grid-column:1/-1"><h3>🔎 ¿Cómo va mi equipo?</h3>
+<p class="note">Mira el estado de tu reparación desde tu celular, sin ir al local.</p>
+<ol style="margin:10px 0 14px 20px;color:var(--mut);font-size:.93rem">
+<li>Al dejar tu equipo te damos un <b>número de ingreso</b> (ejemplo: TS-4821) y lo anotamos en tu comprobante.</li>
+<li>Escribe ese número y los <b>3 últimos dígitos de tu celular</b>.</li>
+<li>Verás en qué paso está tu equipo, cuándo se entrega, el costo y la nota del técnico.</li></ol>
+<div class="two"><label>Número de ingreso<input id="sc" placeholder="Ej.: TS-4821" autocomplete="off"></label><label>3 últimos dígitos de tu celular<input id="s3" inputmode="numeric" maxlength="3" placeholder="Ej.: 321" autocomplete="off"></label></div>
+<button class="btn" type="button" id="bseg" style="margin-top:14px">Ver estado de mi equipo</button>
+<div id="sr" class="hid" style="margin-top:18px" aria-live="polite"></div>
+<p class="note">¿Prefieres hablar con una persona? <a id="swa" href="#" target="_blank" rel="noopener" style="font-weight:700;color:#128c4a">💬 Preguntar por WhatsApp</a> · Para ver cómo se ve, prueba el número <b>EJEMPLO</b> con los dígitos <b>321</b>.</p></div>
+
+<div class="box" id="diag"><h3>🩺 Diagnóstico en línea</h3>
+<p class="note">Marca lo que le pasa a tu equipo.</p>
+<div id="dq"></div>
+<button class="btn cy" type="button" id="bd" style="margin-top:14px">Ver recomendación</button>
+<div class="res hid" id="dr"></div>
+<p class="note">El diagnóstico es orientativo y no reemplaza una revisión técnica presencial.</p></div>
+</div></div></section>
+
+<!-- 7. SOLICITUD -->
+<section class="dark" id="solicitud"><div class="w" style="max-width:760px">
+<h2>Solicitud de servicio</h2>
+<p class="sub">¿Necesitas ayuda con tu computadora? Completa el formulario y nuestro personal se comunicará contigo.</p>
+<form name="solicitud" method="POST" data-netlify="true">
+<input type="hidden" name="form-name" value="solicitud">
+<label>Nombres y apellidos<input name="nombre" required></label>
+<div class="two"><label>Número de celular<input name="celular" type="tel" required pattern="[0-9+ ]{9,15}"></label><label>Correo electrónico<input name="correo" type="email"></label></div>
+<div class="two"><label>Tipo de equipo<select name="equipo"><option>Laptop</option><option>Computadora de escritorio</option><option>Impresora</option><option>Router / Red</option><option>Otro</option></select></label><label>Marca y modelo<input name="modelo"></label></div>
+<div class="two"><label>Servicio solicitado<select name="servicio" class="sv"></select></label><label>Fecha preferida<input type="date" name="fecha"></label></div>
+<label>Forma de pago preferida<select name="pago"><option>Yape</option><option>Efectivo</option><option>Banco de la Nación</option></select></label>
+<label>Descripción del problema<textarea name="problema" rows="4" required></textarea></label>
+<button class="btn" type="submit">Enviar solicitud</button></form>
+</div></section>
+
+<!-- 11. GALERIA -->
+<section id="galeria"><div class="w">
+<h2>Galería de trabajos</h2>
+<p class="sub">Algunos de los trabajos y servicios realizados por TECNO SOLUCIONES.</p>
+<div class="gal" id="gal"></div>
+<p class="note">Para usar tus propias fotos: crea una carpeta <b>img</b>, sube tus imágenes y reemplaza cada bloque por &lt;img src="img/foto.jpg" alt="…"&gt;.</p>
+<div class="bt"><button class="btn cy" id="mas">Ver más trabajos</button></div>
+</div></section>
+
+<!-- 12. CHAT -->
+<section class="alt" id="chat"><div class="w" style="max-width:720px">
+<h2>Chat de atención al cliente</h2>
+<p class="sub">¿Tienes alguna consulta? Elige un tema o escribe tu pregunta. Si necesitas a una persona, continúa por WhatsApp.</p>
+<div class="box chat"><div id="cm" aria-live="polite"></div>
+<div class="qr" id="qr"><button>Precios</button><button>Reparaciones</button><button>Productos</button><button>Horarios</button><button>Citas</button><button>Promociones</button></div>
+<div class="cin"><input id="ci" placeholder="Escribe tu consulta aquí…" aria-label="Mensaje"><button class="btn" id="cs" type="button">Enviar</button></div>
+<p style="margin-top:12px"><a id="cwa" href="#" target="_blank" rel="noopener" style="font-weight:700;color:#128c4a">💬 Continuar por WhatsApp</a></p></div>
+</div></section>
+
+<!-- 13. OPINIONES -->
+<section id="opiniones"><div class="w">
+<h2>Opiniones y testimonios</h2>
+<p class="sub">Tu opinión es importante para nosotros. Cuéntanos tu experiencia y califica la atención recibida.</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<form name="opinion" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="opinion">
+<label>Nombre del cliente<input name="nombre" required></label>
+<label>Servicio recibido<select name="servicio" class="sv"></select></label>
+<label>Calificación</label>
+<div class="stars"><input type="radio" id="s5" name="estrellas" value="5"><label for="s5">★</label><input type="radio" id="s4" name="estrellas" value="4"><label for="s4">★</label><input type="radio" id="s3" name="estrellas" value="3"><label for="s3">★</label><input type="radio" id="s2" name="estrellas" value="2"><label for="s2">★</label><input type="radio" id="s1" name="estrellas" value="1" required><label for="s1">★</label></div>
+<label>Comentario o sugerencia<textarea name="comentario" rows="3"></textarea></label>
+<button class="btn" type="submit">Enviar opinión</button></form>
+<div id="tes" class="g" style="grid-template-columns:1fr;align-content:start"></div>
+</div></div></section>
+
+<!-- 14. FAQ -->
+<section class="alt" id="faq"><div class="w" style="max-width:800px">
+<h2>Preguntas frecuentes</h2><br>
+<details><summary>¿Qué servicios ofrece TECNO SOLUCIONES?</summary><p>Ofrecemos mantenimiento, reparación de computadoras, instalación de programas, configuración de redes, diseño gráfico y otros servicios tecnológicos.</p></details>
+<details><summary>¿Puedo solicitar una reparación por Internet?</summary><p>Sí. Puedes completar el formulario de solicitud de servicio para comunicarte con nuestro personal.</p></details>
+<details><summary>¿Realizan mantenimiento de laptops?</summary><p>Sí. Brindamos mantenimiento preventivo y correctivo para laptops y computadoras de escritorio.</p></details>
+<details><summary>¿Puedo consultar los precios antes de contratar un servicio?</summary><p>Sí. Puedes usar nuestra calculadora de precios o solicitar una cotización.</p></details>
+<details><summary>¿Cómo puedo comunicarme con ustedes?</summary><p>Puedes usar nuestro formulario de contacto o nuestro canal de WhatsApp.</p></details>
+<details><summary>¿Qué formas de pago aceptan?</summary><p>Aceptamos Yape, efectivo y Banco de la Nación. Mira la sección Formas de pago.</p></details>
+</div></section>
+
+<!-- 15. DESCARGAS -->
+<section id="descargas"><div class="w">
+<h2>Descargas y recursos</h2>
+<p class="sub">Materiales gratuitos para cuidar tu computadora. Pulsa Descargar y se guarda en tu equipo.</p>
+<div class="g" id="dl"></div>
+</div></section>
+
+<!-- FORMAS DE PAGO -->
+<section class="alt" id="pagos"><div class="w">
+<h2>Formas de pago</h2>
+<p class="sub">Paga como te sea más cómodo. Después de pagar por Yape o banco, envíanos la captura o el número de operación por WhatsApp.</p>
+<div class="g">
+<div class="card" style="--c:#7b4dff"><span class="ic">📲</span><h3>Yape</h3><p>Yapea al número:</p><p class="pnum">907 362 015</p>
+<img class="qrimg" src="img/yape-qr.png" alt="Código QR de Yape de TECNO SOLUCIONES" width="170" height="170" onerror="this.remove()">
+<a class="btn" id="pyw" style="margin-top:10px;background:#742284;box-shadow:none" target="_blank" rel="noopener" href="#">Enviar captura por WhatsApp</a></div>
+<div class="card" style="--c:#12b886"><span class="ic">💵</span><h3>Efectivo</h3><p>Paga en efectivo en nuestro local de Huaytará al recoger tu equipo o tu producto.</p></div>
+<div class="card" style="--c:#1877f2"><span class="ic">🏦</span><h3>Banco de la Nación</h3><div id="bnt"></div></div>
+</div>
+<p class="note">Los precios son referenciales y pueden variar tras la revisión técnica.</p>
+</div></section>
+
+<!-- 16. CONTACTO -->
+<section class="dark" id="contacto"><div class="w">
+<h2>Contacto</h2>
+<p class="sub">¿Necesitas una solución tecnológica? Estamos aquí para ayudarte.</p>
+<div class="cg">
+<ul>
+<li>🏢 <b>TECNO SOLUCIONES</b></li>
+<li>📍 Huaytará, Huancavelica, Perú</li>
+<li>📞 <a href="tel:+51907362015">+51 907 362 015</a></li>
+<li>✉️ <a href="mailto:jlunaenciso@gmail.com">jlunaenciso@gmail.com</a></li>
+<li>🕘 Lunes a sábado, 9:00 a. m. – 7:00 p. m.</li>
+<li><img class="qrimg" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fwa.me%2F51907362015" alt="Código QR para escribirnos por WhatsApp" width="170" height="170" loading="lazy"><small>Escanea con tu celular para escribirnos por WhatsApp</small></li>
+<li style="margin-top:20px"><b>Redes sociales</b>
+<div class="soc"><a style="background:#1877f2" href="#">Facebook</a><a style="background:linear-gradient(90deg,#f09433,#dc2743,#bc1888)" href="#">Instagram</a><a style="background:#000;border:1px solid #555" href="#">TikTok</a><a style="background:#25d366" href="https://wa.me/51907362015" target="_blank" rel="noopener">WhatsApp</a></div></li>
+</ul>
+<form name="contacto" method="POST" data-netlify="true"><input type="hidden" name="form-name" value="contacto">
+<label>Nombre completo<input name="nombre" required></label>
+<div class="two"><label>Correo electrónico<input name="correo" type="email" required></label><label>Celular<input name="celular" type="tel"></label></div>
+<label>Asunto<input name="asunto" required></label>
+<label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+<button class="btn" type="submit">Enviar mensaje</button></form>
+</div></div></section>
+
+<!-- Cotización (carrito) -->
+<section class="alt" id="cotizar" style="padding:46px 0"><div class="w" style="max-width:720px">
+<h2>🛒 Tu cotización</h2>
+<div class="box"><ul id="cl" style="list-style:none"></ul><p class="note" id="ce">Tu carrito está vacío. Agrega productos desde la tienda.</p>
+<label>Forma de pago<select id="pg"><option>Yape</option><option>Efectivo</option><option>Banco de la Nación</option></select></label>
+<a class="btn" id="cw" style="margin-top:14px;background:#25d366" href="#" target="_blank" rel="noopener">Solicitar cotización por WhatsApp</a>
+<button class="btn out" style="color:var(--ink);border-color:var(--ink);margin-left:8px" id="cv" type="button">Vaciar</button></div>
+</div></section>
+
+<section id="admin" class="dark hid" style="padding:46px 0"><div class="w">
+<h2>🔐 Panel administrativo</h2>
+<p class="sub">Cuando llegue un cliente, regístralo llenando la «Solicitud de servicio» en este navegador. Aquí cambias el estado de cada reparación y pulsas 📲 para avisarle por WhatsApp con un mensaje ya escrito. Para que el cliente también pueda consultar en línea, agrega su fila en tu hoja de seguimiento de Google.</p>
+<div id="ad"></div>
+<button class="btn out" id="ax" type="button">Cerrar panel</button> <button class="btn ye" id="ab" type="button">Borrar datos de este navegador</button>
+</div></section>
+<dialog id="lg"><h3 id="lt"></h3><p id="lp" style="margin:12px 0 18px;color:var(--mut)"></p><button class="btn" id="lx" type="button">Cerrar</button></dialog>
+
+<footer><div class="w">
+<div class="g">
+<div><h3>TECNO SOLUCIONES</h3><p><b>Tu tecnología en buenas manos.</b></p><p>Servicios tecnológicos, soporte técnico, mantenimiento de computadoras y soluciones digitales.</p></div>
+<div><h3>Enlaces rápidos</h3><ul><li><a href="#inicio">Inicio</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#productos">Productos</a></li><li><a href="#ofertas">Ofertas</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+<div><h3>Información legal</h3><ul><li><a href="#" data-l="priv">Política de privacidad</a></li><li><a href="#" data-l="term">Términos y condiciones</a></li><li><a href="#" data-l="gar">Política de garantía</a></li><li><a href="#admin" id="adl">Acceso administrador</a></li></ul></div>
+</div>
+<p class="cp">© 2026 TECNO SOLUCIONES. Todos los derechos reservados.<br>Tecnología, confianza e innovación al alcance de todos.</p>
+</div></footer>
+<a id="wa" href="https://wa.me/51907362015" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+const $=s=>document.querySelector(s);
+/* Banco de la Nación: escribe aquí tu número de cuenta (y CCI si quieres). Si lo dejas vacío, se pide por WhatsApp. */
+const BN_CUENTA="",BN_CCI="";
+const SV=[
+["🧼","Mantenimiento preventivo","Limpieza interna y externa, revisión de componentes y optimización del sistema para prevenir fallas.",50,"#00b4d8"],
+["🛠️","Mantenimiento correctivo","Solucionamos problemas de funcionamiento, lentitud, errores del sistema y fallas en los equipos.",70,"#ff3d81"],
+["💿","Instalación de programas","Instalamos y configuramos programas, controladores, herramientas de oficina y aplicaciones.",30,"#ffc933"],
+["💻","Reparación de computadoras y laptops","Asistencia técnica para identificar y solucionar problemas de hardware y software.",80,"#7b4dff"],
+["📡","Configuración de redes e Internet","Configuración de routers, redes Wi-Fi y conexiones para mejorar la conectividad.",60,"#12b886"],
+["🖨️","Instalación de impresoras y cámaras","Configuramos impresoras, periféricos y sistemas de cámaras de seguridad.",50,"#ff7a45"],
+["💾","Recuperación y respaldo de información","Copias de seguridad y recuperación de información cuando sea técnicamente posible.",90,"#00d4ff"],
+["🎨","Diseño gráfico y publicidad","Logotipos, afiches, tarjetas de presentación, anuncios y diseños para redes sociales.",40,"#e64980"]];
+$("#svc").innerHTML=SV.map(s=>`<div class="card" style="--c:${s[4]}"><span class="ic">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join("");
+document.querySelectorAll(".sv").forEach(e=>e.innerHTML=SV.map(s=>`<option>${s[1]}</option>`).join(""));
+
+const PR=[["🖥️","Computadoras de escritorio","Equipos para casa, estudio y oficina",1200,"#7b4dff","#00d4ff"],
+["💻","Laptops","Portátiles para trabajo y estudio",1800,"#ff3d81","#ffc933"],
+["⌨️","Teclados","Cómodos, resistentes y con estilo",45,"#00b4d8","#7CFF6B"],
+["🖱️","Mouse","Ópticos e inalámbricos",25,"#ff7a45","#ffc933"],
+["🎧","Audífonos","Para clases, juegos y música",50,"#e64980","#7b4dff"],
+["🔌","Memorias USB","Lleva tus archivos a todas partes",30,"#12b886","#00d4ff"],
+["📀","Discos duros","Más espacio para tu información",250,"#4c6ef5","#7b4dff"],
+["🖨️","Impresoras","Para hogar y negocio",450,"#fd7e14","#ff3d81"],
+["🔋","Cargadores","Compatibles con distintas marcas",40,"#ffc933","#ff7a45"],
+["🧰","Accesorios para computadoras","Cables, bases, mochilas y más",20,"#7CFF6B","#00b4d8"]];
+let cart=[];
+$("#prod").innerHTML=PR.map((p,i)=>`<div class="card prod" data-n="${p[1].toLowerCase()}" style="--c:${p[4]}"><div class="pimg" style="--a:${p[4]};--b:${p[5]}">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}. Disponibilidad: consultar.</p><div class="pr"><span>Desde S/ ${p[3]}</span><button class="btn" data-i="${i}">Agregar</button></div></div>`).join("");
+$("#prod").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){cart.push(PR[i][1]);draw()}};
+function draw(){$("#cn").textContent=cart.length;$("#cl").innerHTML=cart.map(c=>`<li style="padding:6px 0;border-bottom:1px solid #eee">• ${c}</li>`).join("");$("#ce").hidden=cart.length>0;
+$("#cw").href="https://wa.me/51907362015?text="+encodeURIComponent("Hola, deseo una cotización de: "+(cart.join(", ")||"productos")+". Forma de pago: "+$("#pg").value)}
+$("#cv").onclick=()=>{cart=[];draw()};$("#pg").onchange=draw;draw();
+$("#bus").oninput=e=>{const q=e.target.value.toLowerCase();let n=0;
+document.querySelectorAll(".prod").forEach(c=>{const ok=c.dataset.n.includes(q);c.style.display=ok?"":"none";n+=ok});
+document.querySelectorAll("#svc .card").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none");
+$("#nores").hidden=n>0};
+
+/* calculadora */
+const CS=[0,1,2,3,4,6];
+$("#ck").innerHTML=[0,1,2,3,4,6].map(i=>`<div class="q"><label style="margin:0;display:flex;gap:10px;align-items:center"><input type="checkbox" class="cc" data-p="${SV[i][3]}" style="width:20px;height:20px"> ${SV[i][1]}</label><b>S/ ${SV[i][3]}</b></div>`).join("");
+document.querySelectorAll(".cc").forEach(c=>c.onchange=()=>{let t=0;document.querySelectorAll(".cc:checked").forEach(x=>t+=+x.dataset.p);$("#tot").textContent="S/ "+t});
+
+/* diagnóstico */
+const DG=[["Mi computadora está demasiado lenta","Haz mantenimiento preventivo, libera espacio y revisa programas al inicio. Servicio sugerido: Mantenimiento preventivo."],
+["Se apaga inesperadamente","Puede ser sobrecalentamiento o falla de fuente. Evita usarla y solicita revisión. Servicio sugerido: Mantenimiento correctivo."],
+["No enciende","Revisa cable y tomacorriente. Si persiste, necesita revisión de hardware. Servicio sugerido: Reparación de computadoras."],
+["Problemas de conexión a Internet","Reinicia el router y verifica la señal Wi-Fi. Servicio sugerido: Configuración de redes."],
+["Aparecen mensajes de error","Anota el mensaje exacto y reinicia el equipo. Servicio sugerido: Mantenimiento correctivo."],
+["No funcionan algunos programas","Puede faltar una actualización o controlador. Servicio sugerido: Instalación de programas."]];
+$("#dq").innerHTML=DG.map((d,i)=>`<div class="q"><span>${d[0]}</span><input type="checkbox" class="dc" value="${i}" aria-label="${d[0]}"></div>`).join("");
+$("#bd").onclick=()=>{const s=[...document.querySelectorAll(".dc:checked")].map(x=>"<p>🔹 <b>"+DG[x.value][0]+":</b> "+DG[x.value][1]+"</p>");
+const r=$("#dr");r.classList.remove("hid");r.innerHTML=s.join("")||"Marca al menos una opción para recibir recomendaciones."};
+
+/* galería */
+const GA=[["🧼","Mantenimiento de computadoras","#7b4dff","#00d4ff"],["🔬","Limpieza de componentes","#ff3d81","#ffc933"],["💿","Instalación de programas","#00b4d8","#12b886"],["💻","Reparación de laptops","#ff7a45","#e64980"],["📡","Configuración de redes","#4c6ef5","#7b4dff"],["🎨","Diseño de logotipos","#e64980","#ff7a45"],["📣","Publicidad digital","#12b886","#00b4d8"]];
+const DESC={"Mantenimiento de computadoras":"Limpieza y puesta a punto de equipos.","Limpieza de componentes":"Polvo fuera, temperaturas más bajas.","Instalación de programas":"Sistema, Office y controladores listos.","Reparación de laptops":"Pantallas, teclados, baterías y más.","Configuración de redes":"Wi-Fi estable en casa o negocio.","Diseño de logotipos":"Identidad visual para tu marca.","Publicidad digital":"Afiches y anuncios para redes."};let ng=4;function dg(){$("#gal").innerHTML=GA.slice(0,ng).map(g=>`<div style="--a:${g[2]};--b:${g[3]}">${g[0]}<small>${g[1]}</small><small style="font-weight:400;opacity:.9">${DESC[g[1]]||""}</small></div>`).join("");$("#mas").hidden=ng>=GA.length}
+$("#mas").onclick=()=>{ng=GA.length;dg()};dg();
+
+/* menú */
+$("#mb").onclick=()=>$("#nav").classList.toggle("open");
+$("#nav").onclick=()=>$("#nav").classList.remove("open");
+document.querySelectorAll('input[type=date]').forEach(d=>d.min=new Date().toISOString().split("T")[0]);
+
+/* ================= FUNCIONES NUEVAS ================= */
+const DB={get:k=>{try{return JSON.parse(localStorage.getItem("ts_"+k))||[]}catch(e){return[]}},set:(k,v)=>{try{localStorage.setItem("ts_"+k,JSON.stringify(v))}catch(e){}}};
+const WA="51907362015",ES=["Recibido","En diagnóstico","En reparación","En revisión final","Terminado"];
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wal=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+
+/* ayudas en todos los campos */
+const PH={nombre:"Ej.: María Quispe Huamán",celular:"Ej.: 987 654 321",correo:"Ej.: nombre@correo.com",modelo:"Ej.: HP Pavilion 15",problema:"Ej.: La laptop está muy lenta y se apaga sola…",comentario:"Cuéntanos cómo fue tu experiencia…",asunto:"Ej.: Consulta por mantenimiento",mensaje:"Escribe aquí tu consulta…"};
+document.querySelectorAll("input,textarea").forEach(e=>{if(PH[e.name])e.placeholder=PH[e.name];if(e.name=="nombre")e.autocomplete="name";if(e.name=="celular")e.autocomplete="tel";if(e.name=="correo")e.autocomplete="email"});
+
+/* citas: horas libres y sin domingos */
+const HRS=["9:00 a. m.","10:00 a. m.","11:00 a. m.","12:00 m.","2:00 p. m.","3:00 p. m.","4:00 p. m.","5:00 p. m.","6:00 p. m."];
+function fillHours(){const f=$("#citas"),dt=f.elements.fecha.value,tk=DB.get("cita").filter(x=>x.fecha==dt).map(x=>x.hora);
+f.elements.hora.innerHTML=HRS.map(h=>`<option value="${h}" ${tk.includes(h)?"disabled":""}>${h}${tk.includes(h)?" (ocupada)":""}</option>`).join("");
+const dom=dt&&new Date(dt+"T00:00").getDay()==0;f.elements.fecha.setCustomValidity(dom?"Atendemos de lunes a sábado. Elige otra fecha.":"");if(dom)f.elements.fecha.reportValidity()}
+$("#citas").elements.fecha.onchange=fillHours;fillHours();
+
+/* envío real de formularios: guarda, avisa a Netlify y ofrece WhatsApp */
+const MSG={cita:"✅ ¡Cita reservada! Te confirmaremos por celular.",solicitud:"✅ ¡Solicitud enviada! Nuestro personal se comunicará contigo.",opinion:"✅ ¡Gracias por tu opinión!",contacto:"✅ ¡Mensaje enviado! Te responderemos pronto."};
+document.querySelectorAll("form[data-netlify]").forEach(f=>{
+const out=document.createElement("div");out.className="res hid";f.appendChild(out);
+f.addEventListener("submit",e=>{e.preventDefault();
+const n=f.getAttribute("name"),d=Object.fromEntries(new FormData(f));delete d["form-name"];d.registro=new Date().toLocaleString("es-PE");
+let extra="";
+if(n=="cita"&&DB.get("cita").some(x=>x.fecha==d.fecha&&x.hora==d.hora)){out.innerHTML="⚠️ Esa hora ya fue reservada. Elige otra.";out.classList.remove("hid");return}
+if(n=="solicitud"){do{d.codigo="TS-"+Math.floor(1000+Math.random()*9000)}while(DB.get("solicitud").some(x=>x.codigo==d.codigo));d.estado=0;d.hist=[{e:0,t:new Date().toLocaleString("es-PE")}];d.nota="";d.costo="";d.entrega="";extra=`<br>Tu número de ingreso: <span class="big">${d.codigo}</span><br>Anótalo o imprime el comprobante. Cuando registremos tu equipo, verás su estado en «¿Cómo va mi equipo?» con este número y los 3 últimos dígitos de tu celular.<br><button class="btn cy" type="button" onclick="ticket('${d.codigo}')" style="margin-top:10px;padding:9px 18px;font-size:.9rem">🖨️ Imprimir comprobante</button>`}
+const a=DB.get(n);a.push(d);DB.set(n,a);
+fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()}).catch(()=>{});
+const txt="Nueva "+n+" - TECNO SOLUCIONES\n"+Object.entries(d).filter(([k])=>!["estado","registro","hist","nota","costo","entrega"].includes(k)).map(([k,v])=>k+": "+v).join("\n");
+const wl=wal(txt);out.innerHTML=MSG[n]+extra+(n=="opinion"?"":"<br><b>Último paso:</b> en WhatsApp pulsa «Enviar» para que tu mensaje nos llegue.")+`<br><a class="btn" style="background:#25d366;margin-top:10px;box-shadow:none" target="_blank" rel="noopener" href="${wl}">${n=="opinion"?"Enviar también por WhatsApp":"Abrir WhatsApp"}</a>`;if(n!="opinion")window.open(wl,"_blank");
+out.classList.remove("hid");f.reset();if(n=="cita")fillHours();if(n=="opinion")renderTes();if(!$("#admin").classList.contains("hid"))adm()})});
+
+/* calculadora completa */
+$("#ck").innerHTML=SV.map(s=>`<div class="q"><label style="margin:0;display:flex;gap:10px;align-items:center"><input type="checkbox" class="cc" data-p="${s[3]}" style="width:20px;height:20px">${s[1]}</label><b>S/ ${s[3]}</b></div>`).join("")+`<div class="q"><label style="margin:0;display:flex;gap:10px;align-items:center"><input type="checkbox" class="cc" data-p="20" style="width:20px;height:20px">Atención a domicilio</label><b>S/ 20</b></div>`;
+function calc(){let t=0,l=[];document.querySelectorAll(".cc:checked").forEach(x=>{t+=+x.dataset.p;l.push(x.parentNode.textContent.trim())});$("#tot").textContent="S/ "+t;return[t,l]}
+document.querySelectorAll(".cc").forEach(c=>c.onchange=calc);
+$("#cq").onclick=()=>{const[t,l]=calc();if(!l.length){$("#tot").textContent="Marca al menos un servicio";return}window.open(wal("Hola, quiero este servicio: "+l.join(", ")+". Precio estimado: S/ "+t+". Forma de pago: "+$("#pg2").value),"_blank")};
+
+/* seguimiento mejorado */
+const ESM=["Recibimos tu equipo y lo registramos.","Estamos identificando las fallas.","Nuestro técnico está realizando el trabajo.","Estamos comprobando que todo funcione.","¡Tu equipo está listo! Puedes recogerlo en nuestro local."];
+/* seguimiento con hoja de Google */
+/* Pega aquí el enlace CSV de tu hoja de Google (Archivo > Compartir > Publicar en la web > CSV). Si lo dejas vacío, solo funciona el ejemplo y WhatsApp. */
+const SEG_URL="";
+const norm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function csv(t){const R=[];let r=[],c="",q=0;for(let i=0;i<t.length;i++){const h=t[i];
+if(q){if(h=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=h}
+else if(h=='"')q=1;else if(h==","){r.push(c);c=""}
+else if(h=="\n"||h=="\r"){if(h=="\r"&&t[i+1]=="\n")i++;r.push(c);c="";if(r.some(x=>x.trim()!==""))R.push(r);r=[]}else c+=h}
+r.push(c);if(r.some(x=>x.trim()!==""))R.push(r);
+const H=(R.shift()||[]).map(norm);return R.map(f=>Object.fromEntries(H.map((k,i)=>[k,(f[i]||"").trim()])))}
+const EJ={ingreso:"EJEMPLO",ultimos3:"321",cliente:"María",equipo:"Laptop HP 15",servicio:"Mantenimiento preventivo",estado:"En reparación",fecha_ingreso:"01/12/2026",fecha_entrega:"09/12/2026",costo:"80",nota:"Se limpió la laptop por dentro y se está cambiando la pasta térmica."};
+function swaLink(){$("#swa").href=wal("Hola, quiero saber cómo va mi equipo."+($("#sc").value.trim()?" Número de ingreso: "+$("#sc").value.trim()+".":""))}
+function verSeg(f){const N=ES.map(norm),en=norm(f.estado);let e=N.indexOf(en);if(e<0)e=Math.max(0,N.findIndex(x=>en&&(x.includes(en)||en.includes(x))));
+const tl=ES.map((n,i)=>`<div class="ti ${i<e?"on":i==e?"cur":""}">${n}<small>${i==e?esc(ESM[i]):i<e?"Completado":"Pendiente"}</small></div>`).join("");
+const sig=e==4?"✅ <b>¡Tu equipo está listo!</b> Recógelo en nuestro local de Huaytará, de lunes a sábado de 9:00 a. m. a 7:00 p. m. Lleva tu comprobante o este número de ingreso.":"⏳ Te avisaremos por WhatsApp cuando haya novedades. Si tienes dudas, escríbenos.";
+return `<div class="bar"><i style="width:${(e+1)*20}%"></i></div><p style="margin:12px 0 0"><b style="font-size:1.15rem">${ES[e]}</b> (paso ${e+1} de 5)<br>${ESM[e]}</p><div class="tl">${tl}</div>
+<ul class="dt"><li>🔖 <b>Número de ingreso:</b> ${esc(f.ingreso)}${f.ingreso=="EJEMPLO"?' <span class="badge">Ejemplo</span>':""}</li><li>🙋 <b>Cliente:</b> ${esc(f.cliente||"")}</li><li>🖥️ <b>Equipo:</b> ${esc(f.equipo||"")}</li><li>🛠️ <b>Servicio:</b> ${esc(f.servicio||"")}</li><li>📅 <b>Ingreso:</b> ${esc(f.fecha_ingreso||"—")}</li><li>⏳ <b>Entrega estimada:</b> ${esc(f.fecha_entrega||"Se definirá tras el diagnóstico")}</li><li>💰 <b>Costo:</b> ${f.costo?"S/ "+esc(f.costo):"Se informará después del diagnóstico"}</li>${f.nota?`<li>📝 <b>Nota del técnico:</b> ${esc(f.nota)}</li>`:""}</ul><p class="res">${sig}</p>`}
+async function seg(){const c=$("#sc").value.trim().toUpperCase().replace(/\s/g,""),d=$("#s3").value.replace(/\D/g,""),r=$("#sr");r.classList.remove("hid");swaLink();
+const wb=`<div class="sb"><a class="btn" style="background:#25d366;box-shadow:none" target="_blank" rel="noopener" href="${wal("Hola, quiero saber cómo va mi equipo. Número de ingreso: "+(c||"(no lo tengo)"))}">💬 Preguntar por WhatsApp</a></div>`;
+if(!c||d.length!=3){r.innerHTML='<p class="res">Escribe tu número de ingreso y los 3 últimos dígitos de tu celular.</p>';return}
+if(c=="EJEMPLO"){r.innerHTML=d=="321"?verSeg(EJ):'<p class="res">Para el ejemplo usa los dígitos 321.</p>';return}
+if(!SEG_URL){r.innerHTML='<p class="res">La consulta en línea aún no está activa. Escríbenos por WhatsApp y te decimos cómo va tu equipo.</p>'+wb;return}
+r.innerHTML='<p class="res">Buscando tu equipo…</p>';
+try{const t=await (await fetch(SEG_URL+(SEG_URL.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"})).text();
+const f=csv(t).find(x=>String(x.ingreso).toUpperCase().replace(/\s/g,"")==c&&String(x.ultimos3).replace(/\D/g,"").padStart(3,"0")==d);
+r.innerHTML=f?verSeg(f):'<p class="res">No encontramos ese número con esos dígitos. Revisa tu comprobante o es posible que aún no hayamos registrado tu equipo. Escríbenos y lo revisamos.</p>'+wb}
+catch(e){r.innerHTML='<p class="res">No pudimos consultar ahora. Inténtalo más tarde o escríbenos por WhatsApp.</p>'+wb}}
+$("#bseg").onclick=seg;[$("#sc"),$("#s3")].forEach(i=>{i.onkeydown=e=>{if(e.key=="Enter")seg()};i.oninput=swaLink});swaLink();
+function ticket(c){const s=DB.get("solicitud").find(x=>x.codigo==c);if(!s)return;const w=window.open("","_blank");if(!w)return;
+w.document.write(`<title>Comprobante de ingreso ${esc(c)}</title><body style="font-family:Arial,sans-serif;max-width:520px;margin:30px auto;border:2px dashed #333;padding:24px"><h2 style="margin:0">TECNO SOLUCIONES</h2><p style="margin:4px 0">Tu tecnología en buenas manos · Huaytará, Huancavelica</p><hr><p>Número de ingreso</p><h1 style="letter-spacing:3px;margin:0">${esc(c)}</h1><p><b>Cliente:</b> ${esc(s.nombre)}<br><b>Celular:</b> ${esc(s.celular)}<br><b>Equipo:</b> ${esc(s.equipo)} ${esc(s.modelo)}<br><b>Servicio:</b> ${esc(s.servicio)}<br><b>Problema:</b> ${esc(s.problema)}<br><b>Fecha de ingreso:</b> ${esc(s.registro)}</p><hr><p style="font-size:13px">Para ver cómo va tu equipo entra a nuestra página, sección «¿Cómo va mi equipo?», con este número y los 3 últimos dígitos de tu celular, o escríbenos por WhatsApp al 907 362 015. Presenta este comprobante para recoger tu equipo.</p>`);w.document.close();setTimeout(()=>w.print(),400)}
+/* formas de pago */
+$("#pyw").href=wal("Hola, realicé un pago por Yape. Te envío la captura de mi pago.");
+$("#bnt").innerHTML=BN_CUENTA?`<p>Número de cuenta:</p><p class="pnum">${esc(BN_CUENTA)}</p>${BN_CCI?`<p>CCI: <b>${esc(BN_CCI)}</b></p>`:""}<p class="note">Después de pagar, envíanos tu voucher por WhatsApp.</p>`:`<p>Te enviamos el número de cuenta por WhatsApp.</p><a class="btn" style="margin-top:10px;background:#25d366;box-shadow:none" target="_blank" rel="noopener" href="${wal("Hola, quiero pagar por Banco de la Nación. ¿Me envías el número de cuenta?")}">Pedir número de cuenta</a>`;
+
+/* diagnóstico con acción */
+const DM=[0,1,3,4,1,2];
+$("#bd").onclick=()=>{const c=[...document.querySelectorAll(".dc:checked")],r=$("#dr");r.classList.remove("hid");
+if(!c.length){r.textContent="Marca al menos una opción para recibir recomendaciones.";return}
+r.innerHTML=c.map(x=>"<p>🔹 <b>"+DG[x.value][0]+":</b> "+DG[x.value][1]+"</p>").join("")+`<a class="btn" href="#solicitud" id="dsol" style="margin-top:8px">Solicitar atención</a>`;
+$("#dsol").onclick=()=>document.querySelectorAll("#solicitud .sv").forEach(s=>s.value=SV[DM[c[0].value]][1])};
+
+/* chat con respuestas */
+const BOT=[[/pago|pagar|yape|efectivo|banco|naci[oó]n/,"Aceptamos Yape (907 362 015), efectivo y Banco de la Nación. Mira la sección Formas de pago."],
+[/precio|costo|cuanto|cuánto|tarifa/,"Nuestros precios van desde S/ "+SV[2][3]+" (instalación de programas) hasta S/ "+SV[6][3]+" (recuperación de información). Usa la calculadora de precios para un estimado; el valor final depende de la revisión técnica."],
+[/repar|falla|lent|no enciende|malogr|apaga/,"Reparamos computadoras y laptops: diagnóstico, hardware y software. Completa la Solicitud de servicio y te damos un número de ingreso. Con él ves cómo va tu equipo en la sección «¿Cómo va mi equipo?»."],
+[/product|laptop|teclado|mouse|audif|usb|disco|impresora|cargador/,"Tenemos computadoras, laptops, teclados, mouse, audífonos, memorias USB, discos duros, impresoras y cargadores. Mira la tienda y pide tu cotización con el carrito."],
+[/horario|hora|atienden|abren|cuando|cuándo/,"Atendemos de lunes a sábado, de 9:00 a. m. a 7:00 p. m., en Huaytará, Huancavelica."],
+[/cita|reserv|agendar/,"Puedes reservar en la sección Herramientas → Reserva de citas: eliges servicio, fecha y una hora libre."],
+[/promo|oferta|descuento/,"Tenemos descuento en mantenimiento preventivo, paquetes de limpieza y optimización, ofertas en accesorios y descuentos por varios servicios. Mira la sección Ofertas."],
+[/direcci|ubica|donde|dónde/,"Estamos en Huaytará, Huancavelica, Perú."],
+[/hola|buen/,"¡Hola! 👋 Soy el asistente de TECNO SOLUCIONES. ¿Sobre qué tema necesitas ayuda?"]];
+let hist=[];
+function say(t,me){hist.push((me?"Yo: ":"TS: ")+t);$("#cm").insertAdjacentHTML("beforeend",`<div class="b ${me?"me":""}">${esc(t)}</div>`);$("#cm").scrollTop=1e5;$("#cwa").href=wal("Hola, vengo de la página web. "+hist.filter(x=>x.startsWith("Yo")).join(" | "))}
+function ask(q){if(!q.trim())return;say(q,1);const k=BOT.find(b=>b[0].test(q.toLowerCase()));setTimeout(()=>say(k?k[1]:"No estoy seguro de esa consulta. Pulsa «Continuar por WhatsApp» y una persona te atenderá."),350)}
+say("¡Hola! 👋 Soy el asistente de TECNO SOLUCIONES. Elige un tema o escribe tu pregunta.");
+$("#cs").onclick=()=>{ask($("#ci").value);$("#ci").value=""};$("#ci").onkeydown=e=>{if(e.key=="Enter")$("#cs").click()};
+$("#qr").onclick=e=>{if(e.target.tagName=="BUTTON")ask(e.target.textContent)};
+
+/* opiniones visibles */
+const TES0=[{nombre:"Cliente de ejemplo",servicio:"Mantenimiento preventivo",estrellas:5,comentario:"Mi laptop quedó rápida y limpia. Muy buena atención.",ej:1},{nombre:"Cliente de ejemplo",servicio:"Configuración de redes e Internet",estrellas:4,comentario:"Ahora el Wi-Fi llega a toda la casa.",ej:1}];
+function renderTes(){const all=[...DB.get("opinion").slice().reverse(),...TES0].slice(0,6);
+$("#tes").innerHTML=all.map(o=>`<div class="card" style="--c:var(--ye)"><div style="color:#f5b301;font-size:1.3rem">${"★".repeat(+o.estrellas||0)}${"☆".repeat(5-(+o.estrellas||0))}</div><h3>${esc(o.nombre)} ${o.ej?'<span class="badge">Ejemplo</span>':""}</h3><p><b>${esc(o.servicio)}</b><br>${esc(o.comentario)}</p></div>`).join("")}
+renderTes();
+
+/* descargas reales */
+const DL=[["📘","Guía básica de mantenimiento","Pasos para limpiar y cuidar tu computadora.","#00b4d8","1. Apaga y desconecta el equipo antes de limpiar.\n2. Sopla el polvo de ventiladores y rejillas con aire comprimido.\n3. Limpia la pantalla con paño de microfibra seco.\n4. Elimina programas y archivos que no uses.\n5. Mantén el sistema y los controladores actualizados.\n6. Haz mantenimiento preventivo cada 6 meses."],
+["🛡️","Consejos para proteger tu computadora","Hábitos simples que evitan problemas.","#ff3d81","- Usa contraseñas largas y distintas para cada cuenta.\n- Instala solo programas de fuentes oficiales.\n- No abras archivos ni enlaces de remitentes desconocidos.\n- Usa antivirus y mantén Windows actualizado.\n- Usa regulador o estabilizador de voltaje.\n- Apaga el equipo correctamente."],
+["📋","Manual de instalación de programas","Cómo instalar un programa de forma segura.","#ffc933","1. Descarga el instalador desde la página oficial.\n2. Verifica que el archivo sea el correcto.\n3. Ejecuta el instalador como administrador.\n4. Lee cada pantalla y desmarca software adicional no deseado.\n5. Reinicia el equipo si el programa lo pide.\n6. Comprueba que el programa abra sin errores."],
+["🔐","Recomendaciones de seguridad informática","Protege tu información personal.","#12b886","- Haz copias de seguridad de tus archivos importantes (regla 3-2-1).\n- Activa la verificación en dos pasos en tus cuentas.\n- Cambia la contraseña del Wi-Fi y del router.\n- Cierra sesión en equipos compartidos.\n- Desconfía de ofertas demasiado buenas por Internet."],
+["🎓","Tutorial: primeros pasos con Word y Excel","Atajos que ahorran tiempo.","#7b4dff","Word: Ctrl+G guardar · Ctrl+B negrita · Ctrl+Z deshacer · Ctrl+P imprimir.\nExcel: =SUMA(A1:A10) suma un rango · =PROMEDIO(A1:A10) calcula el promedio.\nPractica con un archivo de ejemplo y guarda siempre una copia."]];
+$("#dl").innerHTML=DL.map((d,i)=>`<div class="card dl" style="--c:${d[3]}"><span class="ic">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p><button class="btn cy" data-i="${i}">⬇ Descargar</button></div>`).join("");
+$("#dl").onclick=e=>{const i=e.target.dataset.i;if(i===undefined)return;const d=DL[i],a=document.createElement("a");
+a.href=URL.createObjectURL(new Blob([d[1].toUpperCase()+"\nTECNO SOLUCIONES - Tu tecnología en buenas manos\n\n"+d[4]+"\n"],{type:"text/plain;charset=utf-8"}));a.download=d[1].replace(/[^\wáéíóúñ ]/gi,"").replace(/ /g,"_")+".txt";a.click()};
+
+/* textos legales */
+const LG={priv:["Política de privacidad","Los datos que envías en nuestros formularios (nombre, celular, correo y detalles del equipo) se usan solo para atender tu solicitud y comunicarnos contigo. No los vendemos ni los compartimos con terceros. Puedes pedir que los eliminemos escribiéndonos a jlunaenciso@gmail.com."],
+term:["Términos y condiciones","Los precios mostrados son referenciales y pueden variar tras la evaluación técnica. Las promociones están sujetas a disponibilidad. La reserva de citas se confirma con el personal. El diagnóstico en línea es orientativo y no reemplaza la revisión presencial."],
+gar:["Política de garantía","Los servicios de reparación cuentan con garantía limitada sobre el trabajo realizado y los repuestos instalados, según lo acordado al entregar el equipo. La garantía no cubre daños por mal uso, golpes, humedad o manipulación de terceros."]};
+document.querySelectorAll("[data-l]").forEach(a=>a.onclick=e=>{e.preventDefault();const t=LG[a.dataset.l];$("#lt").textContent=t[0];$("#lp").textContent=t[1];$("#lg").showModal()});
+$("#lx").onclick=()=>$("#lg").close();
+
+/* panel administrativo (PIN) */
+const PIN="1234";
+function avisar(s){const e=+s.estado,base=location.href.split(/[?#]/)[0];return "https://wa.me/"+ph(s.celular)+"?text="+encodeURIComponent("Hola "+s.nombre+", te escribe TECNO SOLUCIONES. Tu equipo ("+s.equipo+" "+(s.modelo||"")+") con número de ingreso "+s.codigo+" está en estado: "+ES[e]+". "+ESM[e]+(s.nota?" Nota: "+s.nota+".":"")+(s.costo?" Costo: S/ "+s.costo+".":"")+" Cualquier consulta, escríbenos a este mismo WhatsApp.")}
+const ph=c=>{c=String(c||"").replace(/\D/g,"");return c.length==9?"51"+c:c};
+function adm(){const S=DB.get("solicitud");
+let h=`<h3>Solicitudes (${S.length})</h3>`+(S.length?`<div class="tw"><table><tr><th>N.º ingreso</th><th>Cliente</th><th>Equipo y problema</th><th>Estado</th><th>Entrega estimada</th><th>Costo S/</th><th>Nota para el cliente</th><th>Avisar</th></tr>${S.map((s,i)=>`<tr><td>${esc(s.codigo)}</td><td>${esc(s.nombre)}<br>${esc(s.celular)}</td><td>${esc(s.equipo)} ${esc(s.modelo)}<br><small>${esc(s.servicio)}: ${esc(s.problema)}</small></td><td><select class="es" data-i="${i}">${ES.map((e,j)=>`<option value="${j}" ${j==s.estado?"selected":""}>${e}</option>`).join("")}</select></td><td><input type="date" class="en" data-i="${i}" value="${esc(s.entrega||"")}"></td><td><input class="co" data-i="${i}" value="${esc(s.costo||"")}" style="width:80px" inputmode="decimal"></td><td><input class="no" data-i="${i}" value="${esc(s.nota||"")}" style="min-width:190px" placeholder="Ej.: Se cambió la batería"></td><td><a target="_blank" rel="noopener" href="${avisar(s)}" title="Avisar por WhatsApp" style="font-size:1.4rem;text-decoration:none">📲</a></td></tr>`).join("")}</table></div>`:"<p>Aún no hay solicitudes.</p>");
+[["cita","Citas"],["contacto","Mensajes de contacto"],["opinion","Opiniones"]].forEach(([k,t])=>{const a=DB.get(k);h+=`<h3>${t} (${a.length})</h3><ul>${a.map(x=>"<li>"+Object.values(x).map(esc).join(" | ")+"</li>").join("")||"<li>Sin registros.</li>"}</ul>`});
+$("#ad").innerHTML=h}
+$("#adl").onclick=e=>{e.preventDefault();if(prompt("Ingresa el PIN de administrador")===PIN){$("#admin").classList.remove("hid");adm();$("#admin").scrollIntoView()}};
+$("#ad").onchange=e=>{const t=e.target,S=DB.get("solicitud"),s=S[t.dataset.i];if(!s)return;
+if(t.classList.contains("es")){s.estado=+t.value;s.hist=(s.hist||[{e:0,t:s.registro}]).concat({e:+t.value,t:new Date().toLocaleString("es-PE")})}
+else if(t.classList.contains("en"))s.entrega=t.value;else if(t.classList.contains("co"))s.costo=t.value.trim();else if(t.classList.contains("no"))s.nota=t.value.trim();else return;
+DB.set("solicitud",S);adm()};
+$("#ax").onclick=()=>$("#admin").classList.add("hid");
+$("#ab").onclick=()=>{if(confirm("¿Borrar todos los datos guardados en este navegador?")){["solicitud","cita","contacto","opinion"].forEach(k=>DB.set(k,[]));adm();renderTes();fillHours()}};
+</script>
+</body>
+</html>
